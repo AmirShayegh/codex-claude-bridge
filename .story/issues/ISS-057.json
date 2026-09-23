@@ -1,0 +1,18 @@
+{
+  "components": [
+    "session-routing",
+    "cli"
+  ],
+  "createdBy": "cpm-4a",
+  "discoveredDate": "2026-09-23",
+  "id": "ISS-057",
+  "impact": "## Observed (rn worker via the agentkit federation pen, 2026-09-23)\n\nCLI `review-precommit --session <id>` fails with `SESSION_ROUTING_UNAVAILABLE: session ownership could not be established safely` when REVIEW_BRIDGE_DB points at an empty 0-byte file. With no file at all, the same command succeeds.\n\n## Mechanism (read from dist/index.js by the reporter)\n\nThe CLI opens the DB read-only with fileMustExist. An empty file opens, `SELECT ... FROM sessions` throws `no such table`, and the owner lookup returns `unavailable`, which the resumed-session router treats as unsafe. With no file the open fails, no lookup is wired, and routing falls to the primary. So the outcome depends on whether an empty file exists.\n\n## Expected\n\n\"Opened but no sessions table\" is treated the same as \"no file\" (or the schema is created), and the error names the cause when routing is still unavailable (`session db at <path> has no sessions table`). Test: an empty DB file plus --session resolves like no file.\n\n## Evidence\n\nReporter kept the file as its scratchpad reviews.db.empty-0748 and moved it aside to proceed. Related: ISS-056 (observed model null).\n",
+  "location": [],
+  "phase": null,
+  "relatedTickets": [],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "medium",
+  "status": "open",
+  "title": "review-precommit --session fails SESSION_ROUTING_UNAVAILABLE when REVIEW_BRIDGE_DB is an empty 0-byte file, but succeeds with no file"
+}

@@ -1,0 +1,17 @@
+{
+  "components": [
+    "model-metadata"
+  ],
+  "createdBy": "cpm-4a",
+  "discoveredDate": "2026-09-23",
+  "id": "ISS-056",
+  "impact": "## Observed (2026-09-23, reported by the agentkit federation pen)\n\nCLI `review-code` then `review-precommit`, fresh lifecycle, session 01a0cebd-0bea-7142-a6b6-cc1107dbfad1, `--tier max`, provider codex primary. Both rounds returned `models[0] = { resolved: \"gpt-6-astra\", observed: null, evidence: \"bridge_selection\" }`. Sibling lifecycles minutes earlier (01a0cead..., 01a0ceaf...) returned `observed: \"gpt-6-astra\", evidence: \"runtime_session_record\"`.\n\nCodex's own rollout `~/.codex/sessions/2026/09/23/rollout-2026-09-23T07-48-11-01a0cebd-*.jsonl` records `\"model\":\"gpt-6-astra\"` ten times with `model_provider: openai`, so the run was Codex; the bridge failed to read the session record that time.\n\n## Impact\n\n`observed` is the field pens use to certify a gate (a null observed model is \"not a gate\" under the Codex-only ruling). An intermittent read miss forces the pen to fall back to reading the rollout file by hand or to discard a valid round. Related to ISS-1282 in the storybloq ledger (gate results not self-certifying).\n\n## Expected\n\nWhen the runtime session record cannot be read, the result should say why (`observed: null, observedReason: \"<path>: <error>\"`) and, if the rollout file exists but was not yet flushed, retry the read once after a short delay before reporting null. A test with a rollout file that appears after the first read.\n\n## Scope\n\nThe runtime_session_record reader used to fill `models[].observed`; no change to selection.\n",
+  "location": [],
+  "phase": null,
+  "relatedTickets": [],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "medium",
+  "status": "open",
+  "title": "models[].observed intermittently null (evidence bridge_selection) although the Codex rollout records the model"
+}

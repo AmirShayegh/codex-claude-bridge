@@ -1,0 +1,14 @@
+{
+  "components": [],
+  "discoveredDate": "2026-09-26",
+  "id": "ISS-058",
+  "impact": "## What\nReview results are not self-certifying (CPM ISS-1282, 2026-09-21 to 26). A caller can receive verdict approve while (1) a pinned Codex model NAME was refused by the primary and the failover resolved provider_default (gpt-5.6-sol), a silent downgrade; (2) models[].observed is null with evidence bridge_selection, i.e. nothing observed the model at runtime; (3) an oversize diff (>~300 lines) was chunked and sub-reviewed on a weaker model (ISS-045) without the verdict saying so; (4) under a cap, a fresh session lands on the fallback provider and only models[].observed reveals it.\n\n## Ask\n1. Carry a pinned model through failover or refuse the call with MODEL_ERROR; never substitute provider_default silently.\n2. Never return a verdict with observed null: mark the result status degraded and set verdict to null or a distinct not-gate value.\n3. On chunking, add a top-level field chunked: {pieces, models[]} and prefix the summary with which model saw which piece.\n4. Add a top-level gateGrade boolean computed from: observed non-null, evidence runtime_session_record, selection requested, requested tier, and no chunk on a different model. Callers gate on that field, not on verdict.\n5. Ask the reviewer prompt to open with a receipt line REVIEWED: <path> (~N changed lines) so callers can verify what was seen.\n\nCPM has implemented the caller-side checks (ISS-1282, review-gate-receipt.ts); this issue is the bridge half.\n",
+  "location": [],
+  "phase": null,
+  "relatedTickets": [],
+  "resolution": null,
+  "resolvedDate": null,
+  "severity": "high",
+  "status": "open",
+  "title": "Review verdicts are not self-certifying: carry model pins through failover, never null observed, disclose chunking, add gateGrade"
+}

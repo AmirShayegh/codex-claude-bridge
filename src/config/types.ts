@@ -24,7 +24,7 @@ export function toReviewProvider(value: string | null | undefined): ReviewProvid
 export const RECOMMENDED_MODELS = {
   codex: ['gpt-6-astra', 'gpt-5.6-sol'],
   // agy model strings (effort is part of the name); from `agy models`.
-  gemini: ['Gemini 3.1 Pro (High)', 'Gemini 3.8 Flash (High)', 'Gemini 3.8 Flash (Medium)'],
+  gemini: ['Gemini 4 Argon (High)', 'Gemini 3.8 Flash (High)', 'Gemini 3.8 Flash (Medium)'],
 } as const satisfies Record<ReviewProvider, readonly string[]>;
 export type RecommendedModel = (typeof RECOMMENDED_MODELS)[ReviewProvider][number];
 
@@ -46,7 +46,7 @@ export function isReviewTier(value: string | undefined): value is ReviewTier {
 export const TIER_MODELS: Record<ReviewProvider, Record<ReviewTier, string>> = {
   codex: { max: 'gpt-6-astra', balanced: 'gpt-5.6-sol', fast: 'gpt-5.6-luna' },
   gemini: {
-    max: 'Gemini 3.1 Pro (High)',
+    max: 'Gemini 4 Argon (High)',
     balanced: 'Gemini 3.8 Flash (High)',
     fast: 'Gemini 3.8 Flash (Medium)',
   },
@@ -67,7 +67,7 @@ export function tierForModel(provider: ReviewProvider, model: string): ReviewTie
 export const TIER_HELP =
   '"max" (hardest problems — architecture, concurrency, security, subtle bugs), "balanced" ' +
   '(everyday review), or "fast" (small diffs, precommit sanity, quick iteration). Tiers map per ' +
-  'provider (Codex: gpt-6-astra / gpt-5.6-sol / gpt-5.6-luna; Gemini: 3.1 Pro (High) / ' +
+  'provider (Codex: gpt-6-astra / gpt-5.6-sol / gpt-5.6-luna; Gemini: 4 Argon (High) / ' +
   '3.8 Flash (High) / 3.8 Flash (Medium)) and survive failover.';
 
 // The `tier` and `model` parameter descriptions name each other so a caller

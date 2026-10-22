@@ -366,7 +366,7 @@ When neither is set, each provider resolves its own default: Codex runs the `bal
 
 | Tier       | Pick it for                                                               | Codex          | Gemini                      |
 | ---------- | ------------------------------------------------------------------------- | -------------- | --------------------------- |
-| `max`      | Hardest problems: architecture, concurrency, security, subtle bugs        | `gpt-6-astra`  | `Gemini 3.1 Pro (High)`     |
+| `max`      | Hardest problems: architecture, concurrency, security, subtle bugs        | `gpt-6-astra`  | `Gemini 4 Argon (High)`     |
 | `balanced` | Everyday code and plan review                                             | `gpt-5.6-sol`  | `Gemini 3.8 Flash (High)`   |
 | `fast`     | Small diffs, precommit sanity checks, style passes, quick iteration loops | `gpt-5.6-luna` | `Gemini 3.8 Flash (Medium)` |
 
@@ -388,11 +388,11 @@ Tool arguments are written by a model that never sees the server's stderr, so a 
 | `gpt-5.6-sol`  | Previous flagship (the `balanced` tier). Default when nothing is set. |
 | `gpt-5.6-luna` | Cheap and fast line (the `fast` tier).                                |
 
-**Gemini** — default `Gemini 3.1 Pro (High)` (the `max` tier). Effort is part of the model name:
+**Gemini** — default `Gemini 4 Argon (High)` (the `max` tier). Effort is part of the model name:
 
 | Model                       | Description                                          |
 | --------------------------- | ---------------------------------------------------- |
-| `Gemini 3.1 Pro (High)`     | Heavier reasoning line. Default when nothing is set. |
+| `Gemini 4 Argon (High)`     | Heavier reasoning line. Default when nothing is set. |
 | `Gemini 3.8 Flash (High)`   | Balanced review line                                 |
 | `Gemini 3.8 Flash (Medium)` | Fast review line                                     |
 

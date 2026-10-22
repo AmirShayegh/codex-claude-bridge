@@ -553,14 +553,14 @@ describe('createDeliberationBackend', () => {
       execution: EXEC,
       diff: DIFF,
       session_id: 'gemini-sess',
-      model: 'Gemini 3.1 Pro (High)',
+      model: 'Gemini 4 Argon (High)',
     });
 
     expect(lookup).toHaveBeenCalledWith('gemini-sess');
     expect(sReview).toHaveBeenCalledWith(
       expect.objectContaining({
         session_id: 'gemini-sess',
-        model: 'Gemini 3.1 Pro (High)',
+        model: 'Gemini 4 Argon (High)',
       }),
     ); // owner resumes with its override
     expect(pReview).toHaveBeenCalledWith(
@@ -598,13 +598,13 @@ describe('createDeliberationBackend', () => {
       execution: EXEC,
       plan: 'plan',
       session_id: 'gemini-sess',
-      model: 'Gemini 3.1 Pro (High)',
+      model: 'Gemini 4 Argon (High)',
     });
 
     expect(secondaryReview).toHaveBeenCalledWith(
       expect.objectContaining({
         session_id: 'gemini-sess',
-        model: 'Gemini 3.1 Pro (High)',
+        model: 'Gemini 4 Argon (High)',
       }),
     );
     expect(primaryReview).toHaveBeenCalledWith(
@@ -882,16 +882,16 @@ describe('createDeliberationBackend — deliberate-deep (cross-review round)', (
       execution: EXEC,
       diff: DIFF,
       session_id: 'sid',
-      model: 'Gemini 3.1 Pro (High)',
+      model: 'Gemini 4 Argon (High)',
     });
 
     expect(secondary.reviewCode).toHaveBeenCalledWith(
-      expect.objectContaining({ model: 'Gemini 3.1 Pro (High)' }),
+      expect.objectContaining({ model: 'Gemini 4 Argon (High)' }),
     );
-    // 'Gemini 3.1 Pro (High)' is Gemini's `max`; the fresh primary gets the tier (ISS-048).
+    // 'Gemini 4 Argon (High)' is Gemini's `max`; the fresh primary gets the tier (ISS-048).
     expect(primary.reviewCode).toHaveBeenCalledWith(expect.objectContaining({ model: 'max' }));
     expect(secondaryJudge).toHaveBeenCalledWith(
-      expect.objectContaining({ model: 'Gemini 3.1 Pro (High)' }),
+      expect.objectContaining({ model: 'Gemini 4 Argon (High)' }),
     );
     expect(primaryJudge).toHaveBeenCalledWith(expect.objectContaining({ model: 'max' }));
   });

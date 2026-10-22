@@ -23,8 +23,8 @@ const MODEL: ModelIdentity = {
 const GEMINI_MODEL: ModelIdentity = {
   provider: 'gemini',
   role: 'review',
-  requested: 'Gemini 3.1 Pro (High)',
-  resolved: 'Gemini 3.1 Pro (High)',
+  requested: 'Gemini 4 Argon (High)',
+  resolved: 'Gemini 4 Argon (High)',
   observed: null,
   evidence: 'bridge_selection',
 };
@@ -657,7 +657,7 @@ describe('review lifecycle coordinator', () => {
       execution: EXEC,
       plan: 'plan',
       session_id: 'failed-over',
-      model: 'Gemini 3.1 Pro (High)',
+      model: 'Gemini 4 Argon (High)',
     });
 
     expect(result.ok).toBe(true);

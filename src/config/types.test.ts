@@ -266,7 +266,7 @@ describe('RECOMMENDED_MODELS', () => {
     expect(RECOMMENDED_MODELS.codex).toEqual(['gpt-6-astra', 'gpt-5.6-sol']);
     expect(Array.isArray(RECOMMENDED_MODELS.gemini)).toBe(true);
     expect(RECOMMENDED_MODELS.gemini).toEqual([
-      'Gemini 3.1 Pro (High)',
+      'Gemini 4 Argon (High)',
       'Gemini 3.8 Flash (High)',
       'Gemini 3.8 Flash (Medium)',
     ]);
@@ -286,7 +286,7 @@ describe('review tiers', () => {
       fast: 'gpt-5.6-luna',
     });
     expect(TIER_MODELS.gemini).toEqual({
-      max: 'Gemini 3.1 Pro (High)',
+      max: 'Gemini 4 Argon (High)',
       balanced: 'Gemini 3.8 Flash (High)',
       fast: 'Gemini 3.8 Flash (Medium)',
     });

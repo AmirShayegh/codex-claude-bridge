@@ -148,7 +148,7 @@ const REAL_AGY_MODELS = [
   'Gemini 3.5 Flash (High)',
   'Gemini 3.5 Flash (Low)',
   'Gemini 3.1 Pro (Low)',
-  'Gemini 3.1 Pro (High)',
+  'Gemini 4 Argon (High)',
   'Claude Sonnet 4.6 (Thinking)',
   'Claude Opus 4.6 (Thinking)',
   'GPT-OSS 120B (Medium)',
@@ -418,7 +418,7 @@ describe('pickLatestFlashModel', () => {
   });
 
   it('returns null when no Flash model is present', () => {
-    const out = 'Gemini 3.1 Pro (High)\nClaude Opus 4.6 (Thinking)';
+    const out = 'Gemini 4 Argon (High)\nClaude Opus 4.6 (Thinking)';
     expect(pickLatestFlashModel(out)).toBeNull();
   });
 
@@ -540,9 +540,9 @@ describe('parseAgyModels', () => {
   });
 
   it('ignores blank lines and surrounding whitespace', () => {
-    expect(parseAgyModels('  Gemini 3.5 Flash (Medium) \n\n  Gemini 3.1 Pro (High)\n')).toEqual([
+    expect(parseAgyModels('  Gemini 3.5 Flash (Medium) \n\n  Gemini 4 Argon (High)\n')).toEqual([
       'Gemini 3.5 Flash (Medium)',
-      'Gemini 3.1 Pro (High)',
+      'Gemini 4 Argon (High)',
     ]);
   });
 });
@@ -946,11 +946,11 @@ describe('createGeminiBackend', () => {
       execution: EXEC,
       diff: SMALL_DIFF,
       session_id: 'conv-x',
-      model: 'Gemini 3.1 Pro (High)',
+      model: 'Gemini 4 Argon (High)',
     });
 
     expect(res.ok).toBe(true); // no INVALID_INPUT conflict — Gemini allows override on resume
-    expect(lastArgs[lastArgs.indexOf('--model') + 1]).toBe('Gemini 3.1 Pro (High)');
+    expect(lastArgs[lastArgs.indexOf('--model') + 1]).toBe('Gemini 4 Argon (High)');
     expect(lastArgs[lastArgs.indexOf('--conversation') + 1]).toBe('conv-x');
   });
 
@@ -973,7 +973,7 @@ describe('createGeminiBackend', () => {
   });
 
   it.each([
-    ['max', 'Gemini 3.1 Pro (High)'],
+    ['max', 'Gemini 4 Argon (High)'],
     ['balanced', 'Gemini 3.8 Flash (High)'],
     ['fast', 'Gemini 3.8 Flash (Medium)'],
   ])('resolves tier %s without querying `agy models`', async (tier, expectedModel) => {
@@ -1004,7 +1004,7 @@ describe('createGeminiBackend', () => {
 
     expect(res.ok).toBe(true);
     expect(spawnCount).toBe(1);
-    expect(lastArgs[lastArgs.indexOf('--model') + 1]).toBe('Gemini 3.1 Pro (High)');
+    expect(lastArgs[lastArgs.indexOf('--model') + 1]).toBe('Gemini 4 Argon (High)');
   });
 
   it('completes the review on the safe fallback model when the `agy models` query fails', async () => {
@@ -1120,7 +1120,7 @@ describe('createGeminiBackend', () => {
 
     const res = await createGeminiBackend({
       ...DEFAULT_CONFIG,
-      model: 'Gemini 3.1 Pro (High)',
+      model: 'Gemini 4 Argon (High)',
     }).reviewCode({ execution: EXEC, diff: SMALL_DIFF });
 
     expect(res.ok).toBe(true);

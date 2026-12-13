@@ -296,9 +296,9 @@ describe('argument handling (ISS-054)', () => {
   });
 
   it('refuses selector intent before preparation', async () => {
-    const response = await setup()({ diff: 'explicit diff', quality: 'gpt-6-astra' }, {});
+    const response = await setup()({ diff: 'explicit diff', quality: 'gpt-6.3-astra' }, {});
     expect(response.isError).toBe(true);
-    expect(response.content[0].text).toMatch(/^INVALID_INPUT: .*model: "gpt-6-astra"/);
+    expect(response.content[0].text).toMatch(/^INVALID_INPUT: .*model: "gpt-6.3-astra"/);
     expect(prepareDiffReview).not.toHaveBeenCalled();
   });
 

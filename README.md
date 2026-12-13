@@ -307,7 +307,7 @@ Create `.reviewbridge.json` in your project root to customize review behavior:
 {
   "provider": "codex",
   "fallback": true,
-  "model": "gpt-6-astra",
+  "model": "gpt-6.3-astra",
   "reasoning_effort": "medium",
   "timeout_seconds": 300,
   "max_chunk_tokens": 8000,
@@ -364,11 +364,11 @@ When neither is set, each provider resolves its own default: Codex runs the `bal
 
 **Tiers** let a caller pick by difficulty or urgency instead of tracking model ids. Each provider maps a tier to its own model, and the tier carries across provider failover:
 
-| Tier       | Pick it for                                                               | Codex          | Gemini                      |
-| ---------- | ------------------------------------------------------------------------- | -------------- | --------------------------- |
-| `max`      | Hardest problems: architecture, concurrency, security, subtle bugs        | `gpt-6-astra`  | `Gemini 4 Argon (High)`     |
-| `balanced` | Everyday code and plan review                                             | `gpt-5.6-sol`  | `Gemini 3.8 Flash (High)`   |
-| `fast`     | Small diffs, precommit sanity checks, style passes, quick iteration loops | `gpt-5.6-luna` | `Gemini 3.8 Flash (Medium)` |
+| Tier       | Pick it for                                                               | Codex           | Gemini                      |
+| ---------- | ------------------------------------------------------------------------- | --------------- | --------------------------- |
+| `max`      | Hardest problems: architecture, concurrency, security, subtle bugs        | `gpt-6.3-astra` | `Gemini 4 Argon (High)`     |
+| `balanced` | Everyday code and plan review                                             | `gpt-5.6-sol`   | `Gemini 3.8 Flash (High)`   |
+| `fast`     | Small diffs, precommit sanity checks, style passes, quick iteration loops | `gpt-5.6-luna`  | `Gemini 3.8 Flash (Medium)` |
 
 Rule of thumb for an agent: `fast` for a precommit check or a diff under a few hundred lines with no cross-file logic, `max` when the plan or diff touches concurrency, auth, data integrity, or a design you are unsure about, `balanced` otherwise. The tier name is reported back as `requested` in `models`, with the concrete id in `resolved`. Each `models[]` entry also carries `selection`: `requested` (the call or config chose it), `provider_default` (nothing was asked, so the provider's own default ran — a signal worth gating on), or `session` (a resumed session kept its recorded model).
 
@@ -380,13 +380,13 @@ Tool arguments are written by a model that never sees the server's stderr, so a 
 - **Echoed** — anything else is ignored, listed in `ignored_arguments` next to `accepted_arguments`, and the review proceeds.
 - **Refused** — an unknown key whose value is a model selector (a tier word, a known model id, or `"latest"`) while neither `model` nor `tier` was given returns `INVALID_INPUT` with the fold hint (`did you mean tier: "max"?`) before any provider call: proceeding would review at the default tier, and that is the one case where a resend is cheaper than the review. `review_status` and `review_history` only fold or echo.
 
-**Codex** — default `gpt-5.6-sol` (the `balanced` tier). Pass `tier: "max"` for `gpt-6-astra`:
+**Codex** — default `gpt-5.6-sol` (the `balanced` tier). Pass `tier: "max"` for `gpt-6.3-astra`:
 
-| Model          | Description                                                           |
-| -------------- | --------------------------------------------------------------------- |
-| `gpt-6-astra`  | Latest flagship agentic coding model (the `max` tier).                |
-| `gpt-5.6-sol`  | Previous flagship (the `balanced` tier). Default when nothing is set. |
-| `gpt-5.6-luna` | Cheap and fast line (the `fast` tier).                                |
+| Model           | Description                                                           |
+| --------------- | --------------------------------------------------------------------- |
+| `gpt-6.3-astra` | Latest flagship agentic coding model (the `max` tier).                |
+| `gpt-5.6-sol`   | Previous flagship (the `balanced` tier). Default when nothing is set. |
+| `gpt-5.6-luna`  | Cheap and fast line (the `fast` tier).                                |
 
 **Gemini** — default `Gemini 4 Argon (High)` (the `max` tier). Effort is part of the model name:
 
@@ -412,12 +412,12 @@ The result is tagged with the provider that actually served it (`"provider": "ge
 "failover": {
   "from": "codex",
   "error": "MODEL_ERROR: Model \"gpt-5.3-codex-spark\" was rejected, ...",
-  "requested_model": "gpt-6-astra",
+  "requested_model": "gpt-6.3-astra",
   "carried_model": "max"
 }
 ```
 
-Every result also carries `failover_occurred` (boolean), true exactly when that block is present, so the event is stated outright rather than inferred from an absent field — `review_mode: "failover"` alone only means the failover composition is configured. `requested_model` is what the call asked for; `carried_model` is what the other provider was handed. A tier (`max` / `balanced` / `fast`) carries as-is, and a provider-specific id that is one of that provider's tier models is carried as its tier (`gpt-6-astra` → `max`, so Gemini answers with its Pro model rather than dropping to its own default). Any other id cannot be mapped: `carried_model` is `null` and the secondary resolves its own default. The `models[]` entry keeps the original `requested` selector either way. `review_mode` says which composition is _configured_; the presence of `failover` says one actually _happened_. Notes:
+Every result also carries `failover_occurred` (boolean), true exactly when that block is present, so the event is stated outright rather than inferred from an absent field — `review_mode: "failover"` alone only means the failover composition is configured. `requested_model` is what the call asked for; `carried_model` is what the other provider was handed. A tier (`max` / `balanced` / `fast`) carries as-is, and a provider-specific id that is one of that provider's tier models is carried as its tier (`gpt-6.3-astra` → `max`, so Gemini answers with its Pro model rather than dropping to its own default). Any other id cannot be mapped: `carried_model` is `null` and the secondary resolves its own default. The `models[]` entry keeps the original `requested` selector either way. `review_mode` says which composition is _configured_; the presence of `failover` says one actually _happened_. Notes:
 
 - **Fresh reviews only.** A resumed session lives in one provider's conversation store, so a `session_id` review is not failed over — start a fresh review on the other provider to continue.
 - **Data egress.** Failover can send your diff to the other vendor (e.g. OpenAI → Google) when the primary is down. Set `"fallback": false` to disable this (also good for CI determinism).

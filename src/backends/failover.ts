@@ -66,7 +66,7 @@ type FailoverResult = {
 
 // What the secondary is handed in place of the caller's model. A tier is
 // provider-neutral and carries as-is. A primary model ID that IS one of the
-// primary's tier models carries as that tier, so `gpt-6-astra` reaches Gemini as
+// primary's tier models carries as that tier, so `gpt-6.3-astra` reaches Gemini as
 // `max` rather than as nothing (which made Gemini resolve its Flash default and
 // review a `max` request at the cheapest tier — ISS-048). Anything else cannot be
 // mapped and is dropped; the failover block records that it was.

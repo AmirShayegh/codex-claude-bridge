@@ -202,14 +202,14 @@ describe('createFailoverBackend', () => {
     ).reviewCode({
       execution: EXEC,
       diff: DIFF,
-      model: 'gpt-6-astra',
+      model: 'gpt-6.3-astra',
     });
 
-    // gpt-6-astra is Codex's `max`; Gemini maps `max` to its own Pro model.
+    // gpt-6.3-astra is Codex's `max`; Gemini maps `max` to its own Pro model.
     expect(secReview).toHaveBeenCalledWith(expect.objectContaining({ model: 'max' }));
     expect(res.ok && res.data.failover).toMatchObject({
       from: 'codex',
-      requested_model: 'gpt-6-astra',
+      requested_model: 'gpt-6.3-astra',
       carried_model: 'max',
     });
   });

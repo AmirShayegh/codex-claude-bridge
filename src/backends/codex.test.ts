@@ -471,7 +471,7 @@ describe('model resolution (codex)', () => {
       plan: 'My plan',
       model: 'latest',
     });
-    expect(mockStartThread.mock.calls[0][0]).toMatchObject({ model: 'gpt-6-astra' });
+    expect(mockStartThread.mock.calls[0][0]).toMatchObject({ model: 'gpt-6.3-astra' });
   });
 
   it('forwards an explicit model pin unchanged to startThread', async () => {
@@ -1033,19 +1033,19 @@ describe('error classification', () => {
   it('surfaces ChatGPT-account fallback tip recommending a different model + the Gemini backend', async () => {
     mockRun.mockRejectedValue(
       new Error(
-        `The 'gpt-6-astra' model is not supported when using Codex with a ChatGPT account.`,
+        `The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.`,
       ),
     );
 
     // Pinned so the rejected model IS the one this review sent: the same-model
     // generic path, not the mismatch branch (the unpinned default is sol).
-    const client = createCodexBackend({ ...config, model: 'gpt-6-astra' });
+    const client = createCodexBackend({ ...config, model: 'gpt-6.3-astra' });
     const result = await client.reviewPlan({ execution: EXEC, plan: 'plan' });
 
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.error).toContain('MODEL_ERROR');
-      expect(result.error).toContain('gpt-6-astra'); // the failing model is named in the error
+      expect(result.error).toContain('gpt-6.3-astra'); // the failing model is named in the error
       expect(result.error).toContain('ChatGPT-tier Codex');
       expect(result.error).toContain('"model": "gpt-5.6-sol"'); // recommend a DIFFERENT model
       expect(result.error).toContain('"provider": "gemini"'); // Gemini fallback
@@ -1067,7 +1067,7 @@ describe('error classification', () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.error).toContain('MODEL_ERROR');
-      expect(result.error).toContain('"model": "gpt-6-astra"'); // recommends the OTHER model
+      expect(result.error).toContain('"model": "gpt-6.3-astra"'); // recommends the OTHER model
       expect(result.error).not.toContain('Try "model": "gpt-5.6-sol"'); // not the failed one
       expect(result.error).toContain('"provider": "gemini"');
     }
@@ -1076,7 +1076,7 @@ describe('error classification', () => {
   it('uses generic MODEL_ERROR tip (different model + Gemini) when ChatGPT account is not mentioned', async () => {
     // T-032: pin the model to the rejected name so this stays a same-model case
     // (rejected model === sent model) and keeps exercising the generic tip. With
-    // default config sends gpt-6-astra, which differs from phantom-99
+    // default config sends gpt-6.3-astra, which differs from phantom-99
     // and correctly route to the internal-call mismatch message instead (ISS-003).
     const sameModel = { ...config, model: 'phantom-99' };
     mockRun.mockRejectedValue(new Error('The model "phantom-99" is not supported'));
@@ -1087,7 +1087,7 @@ describe('error classification', () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.error).toContain('MODEL_ERROR');
-      expect(result.error).toContain('"model": "gpt-6-astra"');
+      expect(result.error).toContain('"model": "gpt-6.3-astra"');
       expect(result.error).toContain('"provider": "gemini"');
       expect(result.error).not.toContain('ChatGPT-tier Codex');
       expect(result.error).not.toContain('will not fix'); // not the mismatch branch
@@ -1122,7 +1122,7 @@ describe('error classification', () => {
   });
 
   it('extracts the rejected model from the "\'X\' model is not supported" phrasing and names the config default (ISS-045)', async () => {
-    const configured = { ...config, model: 'gpt-6-astra' };
+    const configured = { ...config, model: 'gpt-6.3-astra' };
     mockRun.mockRejectedValue(
       new Error(
         '{"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The \'gpt-5.3-codex-spark\' model is not supported when using Codex with a ChatGPT account."}}',
@@ -1138,9 +1138,9 @@ describe('error classification', () => {
     if (!result.ok) {
       expect(result.error).toContain('MODEL_ERROR');
       expect(result.error).toContain('Model "gpt-5.3-codex-spark" was rejected');
-      expect(result.error).toContain('gpt-6-astra');
+      expect(result.error).toContain('gpt-6.3-astra');
       expect(result.error).toContain('~/.codex/config.toml');
-      expect(result.error).not.toContain('Model "gpt-6-astra" is not supported');
+      expect(result.error).not.toContain('Model "gpt-6.3-astra" is not supported');
     }
   });
 
@@ -1156,7 +1156,7 @@ describe('error classification', () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.error).toContain('MODEL_ERROR');
-      expect(result.error).toContain('"model": "gpt-6-astra"'); // recommend the OTHER model
+      expect(result.error).toContain('"model": "gpt-6.3-astra"'); // recommend the OTHER model
       expect(result.error).toContain('"provider": "gemini"');
       expect(result.error).not.toContain('will not fix'); // not the mismatch branch
       expect(result.error).not.toContain('ChatGPT-tier Codex');
@@ -1164,11 +1164,11 @@ describe('error classification', () => {
   });
 
   it('treats a casing-only difference as the same model, not a mismatch (ISS-003)', async () => {
-    // Model ids are case-insensitive: "GPT-6-ASTRA" is the same model we sent,
+    // Model ids are case-insensitive: "GPT-6.3-ASTRA" is the same model we sent,
     // so this must take the same-model generic path, not the internal-call message.
-    mockRun.mockRejectedValue(new Error('The model "GPT-6-ASTRA" is not supported'));
+    mockRun.mockRejectedValue(new Error('The model "GPT-6.3-ASTRA" is not supported'));
 
-    const result = await createCodexBackend({ ...config, model: 'gpt-6-astra' }).reviewPlan({
+    const result = await createCodexBackend({ ...config, model: 'gpt-6.3-astra' }).reviewPlan({
       execution: EXEC,
       plan: 'plan',
     });
@@ -1322,7 +1322,7 @@ describe('per-call model override (T-011)', () => {
   });
 
   it.each([
-    ['max', 'gpt-6-astra'],
+    ['max', 'gpt-6.3-astra'],
     ['balanced', 'gpt-5.6-sol'],
     ['fast', 'gpt-5.6-luna'],
   ])(
@@ -1430,12 +1430,12 @@ describe('per-call model override (T-011)', () => {
       execution: EXEC,
       plan: 'p',
       session_id: 'thread_abc123',
-      model: 'gpt-6-astra',
+      model: 'gpt-6.3-astra',
     });
     expect(result.ok).toBe(true);
     expect(mockResumeThread).toHaveBeenCalledWith(
       'thread_abc123',
-      expect.objectContaining({ model: 'gpt-6-astra' }),
+      expect.objectContaining({ model: 'gpt-6.3-astra' }),
     );
   });
 

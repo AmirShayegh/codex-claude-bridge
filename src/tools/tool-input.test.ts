@@ -80,8 +80,12 @@ describe('classifyToolArguments', () => {
     });
 
     it('never clobbers a parameter the caller actually passed', () => {
-      const { args, report } = classify({ plan: 'p', model: 'gpt-6-astra', modle: 'gpt-5.6-sol' });
-      expect(args.model).toBe('gpt-6-astra');
+      const { args, report } = classify({
+        plan: 'p',
+        model: 'gpt-6.3-astra',
+        modle: 'gpt-5.6-sol',
+      });
+      expect(args.model).toBe('gpt-6.3-astra');
       expect(report.ignored_arguments).toEqual(['modle']);
     });
 
@@ -120,9 +124,9 @@ describe('classifyToolArguments', () => {
     });
 
     it('refuses a known model id or "latest" under an unknown key, hinting model', () => {
-      const astra = classifyToolArguments(SHAPE, { plan: 'p', quality: 'gpt-6-astra' }, REVIEW);
+      const astra = classifyToolArguments(SHAPE, { plan: 'p', quality: 'gpt-6.3-astra' }, REVIEW);
       expect(astra.ok).toBe(false);
-      if (!astra.ok) expect(astra.error).toContain('model: "gpt-6-astra"');
+      if (!astra.ok) expect(astra.error).toContain('model: "gpt-6.3-astra"');
       const latest = classifyToolArguments(SHAPE, { plan: 'p', quality: 'latest' }, REVIEW);
       expect(latest.ok).toBe(false);
     });
@@ -153,12 +157,12 @@ describe('classifyToolArguments', () => {
 describe('selectModel', () => {
   it('folds tier into the single selector the backends take', () => {
     expect(selectModel({ tier: 'max' })).toEqual({ ok: true, data: 'max' });
-    expect(selectModel({ model: 'gpt-6-astra' })).toEqual({ ok: true, data: 'gpt-6-astra' });
+    expect(selectModel({ model: 'gpt-6.3-astra' })).toEqual({ ok: true, data: 'gpt-6.3-astra' });
     expect(selectModel({})).toEqual({ ok: true, data: undefined });
   });
 
   it('refuses model and tier together', () => {
-    const result = selectModel({ model: 'gpt-6-astra', tier: 'max' });
+    const result = selectModel({ model: 'gpt-6.3-astra', tier: 'max' });
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.error).toMatch(/^INVALID_INPUT: .*model.*tier/);
   });

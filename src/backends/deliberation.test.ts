@@ -1181,13 +1181,13 @@ describe('createDeliberationBackend — provider-neutral tiers', () => {
     await createDeliberationBackend(primary, secondary).reviewCode({
       execution: EXEC,
       diff: DIFF,
-      model: 'gpt-6-astra',
+      model: 'gpt-6.3-astra',
     });
 
     expect(primary.reviewCode).toHaveBeenCalledWith(
-      expect.objectContaining({ model: 'gpt-6-astra' }),
+      expect.objectContaining({ model: 'gpt-6.3-astra' }),
     );
-    // gpt-6-astra is Codex's `max`; the secondary maps `max` to its own model.
+    // gpt-6.3-astra is Codex's `max`; the secondary maps `max` to its own model.
     expect(secondary.reviewCode).toHaveBeenCalledWith(expect.objectContaining({ model: 'max' }));
   });
 

@@ -378,16 +378,16 @@ describe('orchestrator — model resolution wiring', () => {
       evidence: 'runtime_session_record',
     });
     const res = await runPlanReview(
-      { execution: EXEC, plan: 'x', session_id: 's1', model: 'gpt-6-astra' },
+      { execution: EXEC, plan: 'x', session_id: 's1', model: 'gpt-6.3-astra' },
       d,
       turn,
     );
-    expect(resolveModel).toHaveBeenCalledWith('gpt-6-astra');
+    expect(resolveModel).toHaveBeenCalledWith('gpt-6.3-astra');
     expect(calls[0].sessionId).toBe('s1');
-    expect(calls[0].model).toBe('RESOLVED:gpt-6-astra');
+    expect(calls[0].model).toBe('RESOLVED:gpt-6.3-astra');
     expect(res.ok && res.data.models?.[0]).toMatchObject({
-      requested: 'gpt-6-astra',
-      resolved: 'RESOLVED:gpt-6-astra',
+      requested: 'gpt-6.3-astra',
+      resolved: 'RESOLVED:gpt-6.3-astra',
     });
   });
 
@@ -987,7 +987,7 @@ describe('model selection provenance (ISS-052)', () => {
 
   it('marks a requested selection for a per-call model and for a configured one', async () => {
     const perCall = await runPlanReview(
-      { execution: EXEC, plan: 'x', model: 'gpt-6-astra' },
+      { execution: EXEC, plan: 'x', model: 'gpt-6.3-astra' },
       deps(vi.fn().mockResolvedValue('R')),
       makeFakeTurn(CANNED_PLAN).turn,
     );

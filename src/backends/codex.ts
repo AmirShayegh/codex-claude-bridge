@@ -225,7 +225,7 @@ function startThreadOpts(config: ReviewBridgeConfig, model: string, workingDirec
 }
 
 // A resume RE-SENDS the session's model when the bridge knows it. Verified
-// against codex-cli 0.153.4: `codex exec --model X resume <id>` runs on X (with
+// against codex-cli 0.153.4 (re-proved live on 0.177.4): `codex exec --model X resume <id>` runs on X (with
 // a non-fatal notice when X differs from the recorded model), while a resume
 // WITHOUT --model runs on ~/.codex/config.toml's default — it does not inherit
 // the thread's model. Omitting it therefore made chunk 2+ of every chunked

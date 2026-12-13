@@ -190,7 +190,7 @@ describe('argument handling (ISS-054)', () => {
   });
 
   it('refuses model and tier together', async () => {
-    const response = await setup()({ plan: 'My plan', model: 'gpt-6-astra', tier: 'max' }, {});
+    const response = await setup()({ plan: 'My plan', model: 'gpt-6.3-astra', tier: 'max' }, {});
     expect(response.isError).toBe(true);
     expect(response.content[0].text).toMatch(/^INVALID_INPUT: /);
     expect(lifecycle.reviewPlan).not.toHaveBeenCalled();

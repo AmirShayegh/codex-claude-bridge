@@ -965,7 +965,7 @@ describe('--tier (ISS-054)', () => {
         '--plan',
         'f.md',
         '--model',
-        'gpt-6-astra',
+        'gpt-6.3-astra',
         '--tier',
         'max',
       ],

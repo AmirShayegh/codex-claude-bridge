@@ -22,7 +22,7 @@ export function toReviewProvider(value: string | null | undefined): ReviewProvid
 // CLI --model flag are forwarded to the backend as-is; we just don't advertise
 // anything outside this set. See L-006 for the policy.
 export const RECOMMENDED_MODELS = {
-  codex: ['gpt-6.3-astra', 'gpt-5.6-sol'],
+  codex: ['gpt-6.3-astra', 'gpt-6.2-sol'],
   // agy model strings (effort is part of the name); from `agy models`.
   gemini: ['Gemini 4 Argon (High)', 'Gemini 3.8 Flash (High)', 'Gemini 3.8 Flash (Medium)'],
 } as const satisfies Record<ReviewProvider, readonly string[]>;
@@ -44,7 +44,7 @@ export function isReviewTier(value: string | undefined): value is ReviewTier {
 }
 
 export const TIER_MODELS: Record<ReviewProvider, Record<ReviewTier, string>> = {
-  codex: { max: 'gpt-6.3-astra', balanced: 'gpt-5.6-sol', fast: 'gpt-5.6-luna' },
+  codex: { max: 'gpt-6.3-astra', balanced: 'gpt-6.2-sol', fast: 'gpt-6-luna' },
   gemini: {
     max: 'Gemini 4 Argon (High)',
     balanced: 'Gemini 3.8 Flash (High)',
@@ -67,7 +67,7 @@ export function tierForModel(provider: ReviewProvider, model: string): ReviewTie
 export const TIER_HELP =
   '"max" (hardest problems — architecture, concurrency, security, subtle bugs), "balanced" ' +
   '(everyday review), or "fast" (small diffs, precommit sanity, quick iteration). Tiers map per ' +
-  'provider (Codex: gpt-6.3-astra / gpt-5.6-sol / gpt-5.6-luna; Gemini: 4 Argon (High) / ' +
+  'provider (Codex: gpt-6.3-astra / gpt-6.2-sol / gpt-6-luna; Gemini: 4 Argon (High) / ' +
   '3.8 Flash (High) / 3.8 Flash (Medium)) and survive failover.';
 
 // The `tier` and `model` parameter descriptions name each other so a caller
@@ -79,7 +79,7 @@ export const TIER_PARAM_HELP =
   TIER_HELP +
   ' Pass either tier or model, not both.';
 export const MODEL_PARAM_HELP =
-  'Override the configured default model for this call with a concrete id (e.g. "gpt-5.6-sol") ' +
+  'Override the configured default model for this call with a concrete id (e.g. "gpt-6.2-sol") ' +
   'or "latest". To choose by capability use the tier parameter instead (a tier word is still ' +
   'accepted here). May be combined with session_id to change model mid-session; without it a ' +
   'resumed session keeps the model it was recorded with. Compare returned resolved and observed ' +

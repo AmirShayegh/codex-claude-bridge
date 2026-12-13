@@ -118,8 +118,8 @@ describe('formatPlanResult', () => {
           provider: 'codex',
           role: 'review',
           requested: null,
-          resolved: 'gpt-5.6-sol',
-          observed: 'gpt-5.6-sol',
+          resolved: 'gpt-6.2-sol',
+          observed: 'gpt-6.2-sol',
           evidence: 'runtime_session_record',
         },
         {
@@ -138,7 +138,7 @@ describe('formatPlanResult', () => {
       .split('\n')
       .filter((line) => line.startsWith('Model:'));
     expect(modelLines).toEqual([
-      'Model: role=review provider=codex requested=null resolved=gpt-5.6-sol observed=gpt-5.6-sol evidence=runtime_session_record',
+      'Model: role=review provider=codex requested=null resolved=gpt-6.2-sol observed=gpt-6.2-sol evidence=runtime_session_record',
       'Model: role=adjudication provider=gemini requested=latest resolved=Gemini 3.5 Flash (High) observed=null evidence=bridge_selection',
     ]);
   });
@@ -361,8 +361,8 @@ describe('formatPrecommitResult', () => {
           provider: 'codex',
           role: 'review',
           requested: null,
-          resolved: 'gpt-5.6-sol',
-          observed: 'gpt-5.6-sol',
+          resolved: 'gpt-6.2-sol',
+          observed: 'gpt-6.2-sol',
           evidence: 'runtime_session_record',
         },
       ],

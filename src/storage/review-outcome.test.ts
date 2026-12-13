@@ -22,8 +22,8 @@ const NEW_MODEL = {
   provider: 'codex',
   role: 'review',
   requested: null,
-  resolved: 'gpt-5.6-sol',
-  observed: 'gpt-5.6-sol',
+  resolved: 'gpt-6.2-sol',
+  observed: 'gpt-6.2-sol',
   evidence: 'runtime_session_record',
 } as const;
 
@@ -155,7 +155,7 @@ describe('recordReviewOutcome', () => {
     const stored = db
       .prepare('SELECT model_identity_json FROM sessions WHERE session_id = ?')
       .get('result-session') as { model_identity_json: string };
-    expect(JSON.parse(stored.model_identity_json).resolved).toBe('gpt-5.6-sol');
+    expect(JSON.parse(stored.model_identity_json).resolved).toBe('gpt-6.2-sol');
   });
 
   it('rejects and rolls back when a survivor session is already owned by another provider', () => {

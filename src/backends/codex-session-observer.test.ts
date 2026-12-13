@@ -114,12 +114,12 @@ describe('createCodexSessionObserver', () => {
       [
         threadSettings('settings-fallback'),
         turnContext('gpt-5.5'),
-        turnContext('gpt-5.6-sol'),
+        turnContext('gpt-6.2-sol'),
       ].join('\n'),
     );
 
     await expect(observer(home).observe(SESSION_ID)).resolves.toEqual({
-      model: 'gpt-5.6-sol',
+      model: 'gpt-6.2-sol',
       source: 'turn_context',
     });
   });

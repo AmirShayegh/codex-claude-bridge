@@ -186,12 +186,12 @@ describe('review-plan command', () => {
     mockCreateClient.mockReturnValue(mockClient);
 
     await runCli(
-      ['node', 'bridge', 'review-plan', '--plan', 'f.md', '--model', '  gpt-5.6-sol  '],
+      ['node', 'bridge', 'review-plan', '--plan', 'f.md', '--model', '  gpt-6.2-sol  '],
       createDeps(),
     );
 
     expect(mockClient.reviewPlan).toHaveBeenCalledWith(
-      expect.objectContaining({ model: 'gpt-5.6-sol' }),
+      expect.objectContaining({ model: 'gpt-6.2-sol' }),
     );
   });
 

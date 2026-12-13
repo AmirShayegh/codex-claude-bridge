@@ -461,7 +461,7 @@ describe('model resolution (codex)', () => {
   it('resolves an unset model to the balanced tier and passes it to startThread', async () => {
     mockRun.mockResolvedValue({ finalResponse: JSON.stringify(validPlanResponse) });
     await createCodexBackend(config).reviewPlan({ execution: EXEC, plan: 'My plan' });
-    expect(mockStartThread.mock.calls[0][0]).toMatchObject({ model: 'gpt-5.6-sol' });
+    expect(mockStartThread.mock.calls[0][0]).toMatchObject({ model: 'gpt-6.2-sol' });
   });
 
   it("resolves model 'latest' to the SDK-pinned default (never passes the literal 'latest')", async () => {
@@ -1047,7 +1047,7 @@ describe('error classification', () => {
       expect(result.error).toContain('MODEL_ERROR');
       expect(result.error).toContain('gpt-6.3-astra'); // the failing model is named in the error
       expect(result.error).toContain('ChatGPT-tier Codex');
-      expect(result.error).toContain('"model": "gpt-5.6-sol"'); // recommend a DIFFERENT model
+      expect(result.error).toContain('"model": "gpt-6.2-sol"'); // recommend a DIFFERENT model
       expect(result.error).toContain('"provider": "gemini"'); // Gemini fallback
     }
   });
@@ -1055,10 +1055,10 @@ describe('error classification', () => {
   // ISS-009: the old tip hardcoded a fallback, so a failing fallback model was
   // told to use itself — recommending the model that just failed.
   it('never recommends the failing model in the fallback tip (ISS-009)', async () => {
-    const failing = { ...config, model: 'gpt-5.6-sol' };
+    const failing = { ...config, model: 'gpt-6.2-sol' };
     mockRun.mockRejectedValue(
       new Error(
-        `The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account.`,
+        `The 'gpt-6.2-sol' model is not supported when using Codex with a ChatGPT account.`,
       ),
     );
 
@@ -1068,7 +1068,7 @@ describe('error classification', () => {
     if (!result.ok) {
       expect(result.error).toContain('MODEL_ERROR');
       expect(result.error).toContain('"model": "gpt-6.3-astra"'); // recommends the OTHER model
-      expect(result.error).not.toContain('Try "model": "gpt-5.6-sol"'); // not the failed one
+      expect(result.error).not.toContain('Try "model": "gpt-6.2-sol"'); // not the failed one
       expect(result.error).toContain('"provider": "gemini"');
     }
   });
@@ -1323,8 +1323,8 @@ describe('per-call model override (T-011)', () => {
 
   it.each([
     ['max', 'gpt-6.3-astra'],
-    ['balanced', 'gpt-5.6-sol'],
-    ['fast', 'gpt-5.6-luna'],
+    ['balanced', 'gpt-6.2-sol'],
+    ['fast', 'gpt-6-luna'],
   ])(
     'resolves tier "%s" to %s and passes the concrete id to startThread',
     async (tier, expected) => {
@@ -1346,7 +1346,7 @@ describe('per-call model override (T-011)', () => {
 
     // codex resolves its own default — the schema no longer supplies one — and
     // that default is the `balanced` tier (ISS-052).
-    expect(mockStartThread).toHaveBeenCalledWith(expect.objectContaining({ model: 'gpt-5.6-sol' }));
+    expect(mockStartThread).toHaveBeenCalledWith(expect.objectContaining({ model: 'gpt-6.2-sol' }));
   });
 
   it('multi-chunk: override applies on chunk 1 via startThread and is re-sent on every resumed chunk (ISS-045)', async () => {
@@ -1400,9 +1400,9 @@ describe('per-call model override (T-011)', () => {
       lookupSessionModel: () => ({
         provider: 'codex',
         role: 'review',
-        requested: 'gpt-5.6-sol',
-        resolved: 'gpt-5.6-sol',
-        observed: 'gpt-5.6-sol',
+        requested: 'gpt-6.2-sol',
+        resolved: 'gpt-6.2-sol',
+        observed: 'gpt-6.2-sol',
         evidence: 'runtime_session_record',
       }),
     });
@@ -1410,7 +1410,7 @@ describe('per-call model override (T-011)', () => {
     expect(mockStartThread).not.toHaveBeenCalled();
     expect(mockResumeThread).toHaveBeenCalledWith(
       'thread_abc123',
-      expect.objectContaining({ model: 'gpt-5.6-sol' }),
+      expect.objectContaining({ model: 'gpt-6.2-sol' }),
     );
   });
 
@@ -1420,9 +1420,9 @@ describe('per-call model override (T-011)', () => {
       lookupSessionModel: () => ({
         provider: 'codex',
         role: 'review',
-        requested: 'gpt-5.6-sol',
-        resolved: 'gpt-5.6-sol',
-        observed: 'gpt-5.6-sol',
+        requested: 'gpt-6.2-sol',
+        resolved: 'gpt-6.2-sol',
+        observed: 'gpt-6.2-sol',
         evidence: 'runtime_session_record',
       }),
     });

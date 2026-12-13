@@ -21,8 +21,8 @@ const validModelIdentity = {
   provider: 'codex',
   role: 'review',
   requested: null,
-  resolved: 'gpt-5.6-sol',
-  observed: 'gpt-5.6-sol',
+  resolved: 'gpt-6.2-sol',
+  observed: 'gpt-6.2-sol',
   evidence: 'runtime_session_record',
 } as const;
 

@@ -163,7 +163,7 @@ describe('model snapshot parsing', () => {
       models_json: JSON.stringify([MODEL]),
     });
     db.prepare('UPDATE sessions SET model_identity_json = ? WHERE session_id = ?').run(
-      JSON.stringify({ ...MODEL, resolved: 'gpt-5.6-sol', observed: 'gpt-5.6-sol' }),
+      JSON.stringify({ ...MODEL, resolved: 'gpt-6.2-sol', observed: 'gpt-6.2-sol' }),
       'immutable',
     );
 

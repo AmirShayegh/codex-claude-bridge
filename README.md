@@ -72,8 +72,8 @@ Each `models[]` entry reports:
   "provider": "codex",
   "role": "review",
   "requested": null,
-  "resolved": "gpt-5.6-sol",
-  "observed": "gpt-5.6-sol",
+  "resolved": "gpt-6.2-sol",
+  "observed": "gpt-6.2-sol",
   "evidence": "runtime_session_record"
 }
 ```
@@ -177,7 +177,7 @@ Send an implementation plan for architectural/feasibility review.
 | `focus`      | string[]                  | no       | Review focus areas (e.g. `["architecture", "security"]`)                                                                                                                                                                                                                                                  |
 | `depth`      | `"quick"` \| `"thorough"` | no       | Review depth                                                                                                                                                                                                                                                                                              |
 | `session_id` | string                    | no       | Continue from a previous review session                                                                                                                                                                                                                                                                   |
-| `model`      | string                    | no       | Override the model for this call (e.g. `"gpt-5.6-sol"` or `"latest"`). May be combined with `session_id` to change model mid-session (both providers). Without it a resumed session keeps the model it was recorded with, re-sent on every turn; the bridge reports any different runtime-observed label. |
+| `model`      | string                    | no       | Override the model for this call (e.g. `"gpt-6.2-sol"` or `"latest"`). May be combined with `session_id` to change model mid-session (both providers). Without it a resumed session keeps the model it was recorded with, re-sent on every turn; the bridge reports any different runtime-observed label. |
 
 Returns: `{ verdict, summary, findings[], session_id, models[], provenance }`
 
@@ -195,7 +195,7 @@ Send a code diff for code review.
 | `context`    | string   | no       | Intent of the changes                                                                                                                                                                                                                                                                                                                       |
 | `session_id` | string   | no       | Continue from previous review (e.g. plan review session)                                                                                                                                                                                                                                                                                    |
 | `criteria`   | string[] | no       | Review criteria (e.g. `["bugs", "security", "performance"]`)                                                                                                                                                                                                                                                                                |
-| `model`      | string   | no       | Override the model for this call (e.g. `"gpt-5.6-sol"` or `"latest"`). May be combined with `session_id` to change model mid-session. Without it a resumed session keeps its recorded model; compare `resolved` and `observed` to see what the runtime recorded.                                                                            |
+| `model`      | string   | no       | Override the model for this call (e.g. `"gpt-6.2-sol"` or `"latest"`). May be combined with `session_id` to change model mid-session. Without it a resumed session keeps its recorded model; compare `resolved` and `observed` to see what the runtime recorded.                                                                            |
 
 Returns: `{ verdict, summary, findings[], session_id, models[], provenance }`, plus `captured_from`
 when the diff was auto-captured or taken from a `base`/`head` range.
@@ -213,7 +213,7 @@ Quick pre-commit sanity check. Auto-captures staged git changes by default.
 | `cwd`        | string   | no       | Absolute path to the directory this review runs in — the repository or git worktree being reviewed. Auto-capture, repository instruction files, and the reviewer subprocess all use it. Required for auto-capture unless `require_cwd` is `false`, in which case omitting it uses the server's launch directory. Applies to this call only. |
 | `session_id` | string   | no       | Continue from previous review                                                                                                                                                                                                                                                                                                               |
 | `checklist`  | string[] | no       | Custom pre-commit checks                                                                                                                                                                                                                                                                                                                    |
-| `model`      | string   | no       | Override the model for this call (e.g. `"gpt-5.6-sol"` or `"latest"`). May be combined with `session_id` to change model mid-session. Without it a resumed session keeps its recorded model; compare `resolved` and `observed` to see what the runtime recorded.                                                                            |
+| `model`      | string   | no       | Override the model for this call (e.g. `"gpt-6.2-sol"` or `"latest"`). May be combined with `session_id` to change model mid-session. Without it a resumed session keeps its recorded model; compare `resolved` and `observed` to see what the runtime recorded.                                                                            |
 
 Returns: `{ ready_to_commit, blockers[], warnings[], session_id, models[], provenance }`, plus
 `captured_from` when the diff was auto-captured.
@@ -344,7 +344,7 @@ When the MCP server or CLI starts, it looks for `.reviewbridge.json` in this ord
 
 1. **`RB_CONFIG_PATH` env var** — if set, load exactly that file. Useful when the bridge is launched from a directory that isn't your project (e.g. an MCP host launches it from your home dir). Missing or unreadable file is a hard startup error so typos are surfaced immediately, not silently ignored.
 2. **Walk-up from the working directory** — looks for `.reviewbridge.json` in the current directory, then each parent. The walk stops at the first `.git` boundary so a project nested inside an unrelated git repo doesn't accidentally inherit a parent project's config.
-3. **`$HOME/.reviewbridge.json`** — a per-machine default. Drop one here to pin a model (e.g. `{"model": "gpt-5.6-sol"}`) for every project on the box without having to touch each one.
+3. **`$HOME/.reviewbridge.json`** — a per-machine default. Drop one here to pin a model (e.g. `{"model": "gpt-6.2-sol"}`) for every project on the box without having to touch each one.
 4. **Built-in defaults** — what you get if nothing is found anywhere.
 
 A startup log line on stderr names the source (`[codex-bridge] config source: project (/repo/.reviewbridge.json)`) so you can confirm which file is in effect.
@@ -358,7 +358,7 @@ The CLI's `--config <dir>` flag is an explicit override: it looks only at `<dir>
 Two selectors pick the reviewing model; a call passes one of them, not both:
 
 - `tier` — pick by capability: `"max"`, `"balanced"`, or `"fast"` (CLI: `--tier`).
-- `model` — pick by id (e.g. `"gpt-5.6-sol"`) or `"latest"` (CLI: `--model`). A tier word is still accepted here for compatibility.
+- `model` — pick by id (e.g. `"gpt-6.2-sol"`) or `"latest"` (CLI: `--model`). A tier word is still accepted here for compatibility.
 
 When neither is set, each provider resolves its own default: Codex runs the `balanced` tier and Gemini the `max` tier. Gemini's Flash line is quick but shallower than Codex at the same tier, so the two defaults are meant to land at a comparable depth of review rather than on a matching tier name. Either way `selection` reports `provider_default`, so a caller that needs a specific tier can tell it was never asked for one.
 
@@ -367,8 +367,8 @@ When neither is set, each provider resolves its own default: Codex runs the `bal
 | Tier       | Pick it for                                                               | Codex           | Gemini                      |
 | ---------- | ------------------------------------------------------------------------- | --------------- | --------------------------- |
 | `max`      | Hardest problems: architecture, concurrency, security, subtle bugs        | `gpt-6.3-astra` | `Gemini 4 Argon (High)`     |
-| `balanced` | Everyday code and plan review                                             | `gpt-5.6-sol`   | `Gemini 3.8 Flash (High)`   |
-| `fast`     | Small diffs, precommit sanity checks, style passes, quick iteration loops | `gpt-5.6-luna`  | `Gemini 3.8 Flash (Medium)` |
+| `balanced` | Everyday code and plan review                                             | `gpt-6.2-sol`   | `Gemini 3.8 Flash (High)`   |
+| `fast`     | Small diffs, precommit sanity checks, style passes, quick iteration loops | `gpt-6-luna`    | `Gemini 3.8 Flash (Medium)` |
 
 Rule of thumb for an agent: `fast` for a precommit check or a diff under a few hundred lines with no cross-file logic, `max` when the plan or diff touches concurrency, auth, data integrity, or a design you are unsure about, `balanced` otherwise. The tier name is reported back as `requested` in `models`, with the concrete id in `resolved`. Each `models[]` entry also carries `selection`: `requested` (the call or config chose it), `provider_default` (nothing was asked, so the provider's own default ran — a signal worth gating on), or `session` (a resumed session kept its recorded model).
 
@@ -380,13 +380,13 @@ Tool arguments are written by a model that never sees the server's stderr, so a 
 - **Echoed** — anything else is ignored, listed in `ignored_arguments` next to `accepted_arguments`, and the review proceeds.
 - **Refused** — an unknown key whose value is a model selector (a tier word, a known model id, or `"latest"`) while neither `model` nor `tier` was given returns `INVALID_INPUT` with the fold hint (`did you mean tier: "max"?`) before any provider call: proceeding would review at the default tier, and that is the one case where a resend is cheaper than the review. `review_status` and `review_history` only fold or echo.
 
-**Codex** — default `gpt-5.6-sol` (the `balanced` tier). Pass `tier: "max"` for `gpt-6.3-astra`:
+**Codex** — default `gpt-6.2-sol` (the `balanced` tier). Pass `tier: "max"` for `gpt-6.3-astra`:
 
-| Model           | Description                                                           |
-| --------------- | --------------------------------------------------------------------- |
-| `gpt-6.3-astra` | Latest flagship agentic coding model (the `max` tier).                |
-| `gpt-5.6-sol`   | Previous flagship (the `balanced` tier). Default when nothing is set. |
-| `gpt-5.6-luna`  | Cheap and fast line (the `fast` tier).                                |
+| Model           | Description                                                               |
+| --------------- | ------------------------------------------------------------------------- |
+| `gpt-6.3-astra` | Latest flagship agentic coding model (the `max` tier).                    |
+| `gpt-6.2-sol`   | Everyday coding model (the `balanced` tier). Default when nothing is set. |
+| `gpt-6-luna`    | Cheap and fast line (the `fast` tier).                                    |
 
 **Gemini** — default `Gemini 4 Argon (High)` (the `max` tier). Effort is part of the model name:
 

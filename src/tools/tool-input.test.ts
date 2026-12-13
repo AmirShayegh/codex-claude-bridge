@@ -53,8 +53,8 @@ describe('classifyToolArguments', () => {
 
   describe('fold', () => {
     it('folds a near-miss key into the intended parameter and records the correction', () => {
-      const { args, report } = classify({ plan: 'p', modle: 'gpt-5.6-sol' });
-      expect(args.model).toBe('gpt-5.6-sol');
+      const { args, report } = classify({ plan: 'p', modle: 'gpt-6.2-sol' });
+      expect(args.model).toBe('gpt-6.2-sol');
       expect(args).not.toHaveProperty('modle');
       expect(report.argument_corrections).toEqual([{ from: 'modle', to: 'model' }]);
       expect(report.ignored_arguments).toBeUndefined();
@@ -62,8 +62,8 @@ describe('classifyToolArguments', () => {
     });
 
     it("applies the target parameter's own schema to the folded value", () => {
-      const { args } = classify({ plan: 'p', modle: '  gpt-5.6-sol  ' });
-      expect(args.model).toBe('gpt-5.6-sol');
+      const { args } = classify({ plan: 'p', modle: '  gpt-6.2-sol  ' });
+      expect(args.model).toBe('gpt-6.2-sol');
     });
 
     it('folds curated aliases and camelCase spellings', () => {
@@ -83,7 +83,7 @@ describe('classifyToolArguments', () => {
       const { args, report } = classify({
         plan: 'p',
         model: 'gpt-6.3-astra',
-        modle: 'gpt-5.6-sol',
+        modle: 'gpt-6.2-sol',
       });
       expect(args.model).toBe('gpt-6.3-astra');
       expect(report.ignored_arguments).toEqual(['modle']);
@@ -138,8 +138,8 @@ describe('classifyToolArguments', () => {
     });
 
     it('treats a folded selector as a selector', () => {
-      const { args, report } = classify({ plan: 'p', modle: 'gpt-5.6-sol', effort: 'max' });
-      expect(args.model).toBe('gpt-5.6-sol');
+      const { args, report } = classify({ plan: 'p', modle: 'gpt-6.2-sol', effort: 'max' });
+      expect(args.model).toBe('gpt-6.2-sol');
       expect(report.ignored_arguments).toEqual(['effort']);
     });
 

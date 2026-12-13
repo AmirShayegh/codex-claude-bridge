@@ -3,7 +3,7 @@ import { escapeTerminalControls } from './terminal.js';
 
 describe('escapeTerminalControls', () => {
   it('leaves printable Unicode unchanged', () => {
-    expect(escapeTerminalControls('gpt-5.6-sol — Gemini')).toBe('gpt-5.6-sol — Gemini');
+    expect(escapeTerminalControls('gpt-6.2-sol — Gemini')).toBe('gpt-6.2-sol — Gemini');
   });
 
   it('renders common whitespace controls as visible escape sequences', () => {

@@ -33,8 +33,8 @@ const MODEL: ModelIdentity = {
   provider: 'codex',
   role: 'review',
   requested: null,
-  resolved: 'gpt-5.6-sol',
-  observed: 'gpt-5.6-sol',
+  resolved: 'gpt-6.2-sol',
+  observed: 'gpt-6.2-sol',
   evidence: 'runtime_session_record',
 };
 
@@ -90,7 +90,7 @@ describe('registerReviewPlanTool', () => {
       { parse(value: unknown): unknown }
     >;
     expect(() => schema.plan.parse(undefined)).toThrow();
-    expect(schema.model.parse('  gpt-5.6-sol  ')).toBe('gpt-5.6-sol');
+    expect(schema.model.parse('  gpt-6.2-sol  ')).toBe('gpt-6.2-sol');
     expect(() => schema.model.parse(`gpt\nforged`)).toThrow();
     expect(() => schema.session_id.parse(' surrounded ')).toThrow();
   });
@@ -160,9 +160,9 @@ describe('argument handling (ISS-054)', () => {
   });
 
   it('folds a near-miss key and reports the correction in the result', async () => {
-    const response = await setup()({ plan: 'My plan', modle: 'gpt-5.6-sol' }, {});
+    const response = await setup()({ plan: 'My plan', modle: 'gpt-6.2-sol' }, {});
     expect(lifecycle.reviewPlan).toHaveBeenCalledWith(
-      expect.objectContaining({ model: 'gpt-5.6-sol' }),
+      expect.objectContaining({ model: 'gpt-6.2-sol' }),
     );
     expect(JSON.parse(response.content[0].text)).toMatchObject({
       argument_corrections: [{ from: 'modle', to: 'model' }],

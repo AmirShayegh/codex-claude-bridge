@@ -57,8 +57,8 @@ describe('deduplicateModelIdentities', () => {
       provider: 'codex',
       role: 'review',
       requested: null,
-      resolved: 'gpt-5.6-sol',
-      observed: 'gpt-5.6-sol',
+      resolved: 'gpt-6.2-sol',
+      observed: 'gpt-6.2-sol',
       evidence: 'runtime_session_record',
     };
     const distinct: ModelIdentity[] = [
@@ -322,7 +322,7 @@ describe('orchestrator — model resolution wiring', () => {
       observed: 'gpt-5.5',
       evidence: 'runtime_session_record',
     });
-    d.observeSessionModel = vi.fn().mockResolvedValue('gpt-5.6-sol');
+    d.observeSessionModel = vi.fn().mockResolvedValue('gpt-6.2-sol');
 
     const result = await runPlanReview({ execution: EXEC, plan: 'x', session_id: 's1' }, d, turn);
 
@@ -331,7 +331,7 @@ describe('orchestrator — model resolution wiring', () => {
       role: 'review',
       requested: null,
       resolved: 'gpt-5.5',
-      observed: 'gpt-5.6-sol',
+      observed: 'gpt-6.2-sol',
       evidence: 'runtime_session_record',
       selection: 'session',
     });
@@ -685,7 +685,7 @@ describe('orchestrator — evidence-aware model identity', () => {
   it('reports selected and runtime-observed identity for a fresh Codex review', async () => {
     const { turn } = makeFakeTurn(CANNED_PLAN);
     const d = deps(false);
-    d.observeSessionModel = vi.fn().mockResolvedValue('gpt-5.6-sol');
+    d.observeSessionModel = vi.fn().mockResolvedValue('gpt-6.2-sol');
     const res = await runPlanReview({ execution: EXEC, plan: 'x' }, d, turn);
     expect(res.ok).toBe(true);
     if (!res.ok) return;
@@ -695,7 +695,7 @@ describe('orchestrator — evidence-aware model identity', () => {
         role: 'review',
         requested: null,
         resolved: 'default-model',
-        observed: 'gpt-5.6-sol',
+        observed: 'gpt-6.2-sol',
         evidence: 'runtime_session_record',
         selection: 'provider_default',
       },
@@ -728,9 +728,9 @@ describe('orchestrator — evidence-aware model identity', () => {
     const { turn } = makeFakeTurn(CANNED_PLAN);
     const d = deps(false);
     d.observeSessionModel = vi.fn().mockResolvedValue('gpt-5.5');
-    const res = await runPlanReview({ execution: EXEC, plan: 'x', model: 'gpt-5.6-sol' }, d, turn);
+    const res = await runPlanReview({ execution: EXEC, plan: 'x', model: 'gpt-6.2-sol' }, d, turn);
     expect(res.ok && res.data.models?.[0]).toMatchObject({
-      resolved: 'gpt-5.6-sol',
+      resolved: 'gpt-6.2-sol',
       observed: 'gpt-5.5',
     });
     expect(consoleSpy).toHaveBeenCalledTimes(1);
@@ -740,7 +740,7 @@ describe('orchestrator — evidence-aware model identity', () => {
   it('observes once after the final successful chunk', async () => {
     const { turn } = makeCountingTurn(CANNED_CODE);
     const d = deps(false, { max_chunk_tokens: 2500 }, true);
-    d.observeSessionModel = vi.fn().mockResolvedValue('gpt-5.6-sol');
+    d.observeSessionModel = vi.fn().mockResolvedValue('gpt-6.2-sol');
     const res = await runCodeReview({ execution: EXEC, diff: bigDiff(3, 30) }, d, turn);
     expect(res.ok).toBe(true);
     expect(d.observeSessionModel).toHaveBeenCalledTimes(1);

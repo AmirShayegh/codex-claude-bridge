@@ -44,8 +44,8 @@ const model = (provider: ReviewProvider, role: 'review' | 'adjudication' = 'revi
   provider,
   role,
   requested: null,
-  resolved: provider === 'codex' ? 'gpt-5.6-sol' : 'Gemini 3.5 Flash (High)',
-  observed: provider === 'codex' ? 'gpt-5.6-sol' : null,
+  resolved: provider === 'codex' ? 'gpt-6.2-sol' : 'Gemini 3.5 Flash (High)',
+  observed: provider === 'codex' ? 'gpt-6.2-sol' : null,
   evidence:
     provider === 'codex' ? ('runtime_session_record' as const) : ('bridge_selection' as const),
 });

@@ -263,7 +263,7 @@ describe('RECOMMENDED_MODELS', () => {
   it('is keyed by provider and is documentation, not an enforced allowlist', () => {
     // recommend-not-enforce (L-006): these models seed error tips and README copy,
     // never a blocking gate — see "accepts any non-empty model string" above.
-    expect(RECOMMENDED_MODELS.codex).toEqual(['gpt-6.3-astra', 'gpt-5.6-sol']);
+    expect(RECOMMENDED_MODELS.codex).toEqual(['gpt-6.3-astra', 'gpt-6.2-sol']);
     expect(Array.isArray(RECOMMENDED_MODELS.gemini)).toBe(true);
     expect(RECOMMENDED_MODELS.gemini).toEqual([
       'Gemini 4 Argon (High)',
@@ -282,8 +282,8 @@ describe('review tiers', () => {
     }
     expect(TIER_MODELS.codex).toEqual({
       max: 'gpt-6.3-astra',
-      balanced: 'gpt-5.6-sol',
-      fast: 'gpt-5.6-luna',
+      balanced: 'gpt-6.2-sol',
+      fast: 'gpt-6-luna',
     });
     expect(TIER_MODELS.gemini).toEqual({
       max: 'Gemini 4 Argon (High)',

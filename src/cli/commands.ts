@@ -305,7 +305,7 @@ export async function runCli(argv?: string[], deps: CliDeps = DEFAULT_DEPS): Pro
     .option('--cwd <path>', CWD_HELP)
     .option(
       '--model <name>',
-      'Override the configured default model by id (e.g., gpt-5.6-sol) or "latest"',
+      'Override the configured default model by id (e.g., gpt-6.2-sol) or "latest"',
     )
     .option(
       '--tier <name>',
@@ -391,7 +391,7 @@ export async function runCli(argv?: string[], deps: CliDeps = DEFAULT_DEPS): Pro
     .option('--cwd <path>', CWD_HELP)
     .option(
       '--model <name>',
-      'Override the configured default model by id (e.g., gpt-5.6-sol) or "latest"',
+      'Override the configured default model by id (e.g., gpt-6.2-sol) or "latest"',
     )
     .option(
       '--tier <name>',
@@ -576,7 +576,7 @@ export async function runCli(argv?: string[], deps: CliDeps = DEFAULT_DEPS): Pro
     .option('--cwd <path>', CWD_HELP)
     .option(
       '--model <name>',
-      'Override the configured default model by id (e.g., gpt-5.6-sol) or "latest"',
+      'Override the configured default model by id (e.g., gpt-6.2-sol) or "latest"',
     )
     .option(
       '--tier <name>',

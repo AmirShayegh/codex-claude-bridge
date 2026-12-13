@@ -3,7 +3,7 @@ import { GitRefSchema, ModelSelectorSchema, SessionIdSchema } from './input-vali
 
 describe('ModelSelectorSchema', () => {
   it('trims ordinary surrounding spaces', () => {
-    expect(ModelSelectorSchema.parse('  gpt-5.6-sol  ')).toBe('gpt-5.6-sol');
+    expect(ModelSelectorSchema.parse('  gpt-6.2-sol  ')).toBe('gpt-6.2-sol');
   });
 
   it('accepts printable selectors from 1 through 200 characters after trimming', () => {

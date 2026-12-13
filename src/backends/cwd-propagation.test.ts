@@ -243,13 +243,13 @@ describe('composites must not drop the directory the way they drop the model', (
     const result = await createFailoverBackend(primary, secondary).reviewCode({
       diff: SMALL_DIFF,
       execution: REQUESTED,
-      model: 'gpt-5.6-sol',
+      model: 'gpt-6.2-sol',
     });
 
     expect(result.ok).toBe(true);
     expect(seen.code).toHaveLength(2);
     expect(seen.code[1].execution).toEqual(REQUESTED);
-    // ...while the model is carried as its tier (gpt-5.6-sol is Codex's `balanced`).
+    // ...while the model is carried as its tier (gpt-6.2-sol is Codex's `balanced`).
     expect(seen.code[1].model).toBe('balanced');
   });
 
@@ -257,7 +257,7 @@ describe('composites must not drop the directory the way they drop the model', (
     const seen = tracker();
     const backend = createDeliberationBackend(leaf('codex', seen), leaf('gemini', seen));
 
-    await backend.reviewCode({ diff: SMALL_DIFF, execution: REQUESTED, model: 'gpt-5.6-sol' });
+    await backend.reviewCode({ diff: SMALL_DIFF, execution: REQUESTED, model: 'gpt-6.2-sol' });
 
     expect(seen.code).toHaveLength(2);
     expect(seen.code.every((i) => i.execution === REQUESTED)).toBe(true);
